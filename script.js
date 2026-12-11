@@ -14,4 +14,16 @@ itemForm.addEventListener("submit", (event) => {
  shop.textContent = itemInput.value;
 shoppingList.appendChild(shop);
  itemInput.value = "";
+ updateCount();
+});
+
+function updateCount() {
+    const count = shoppingList.querySelectorAll("li").length;
+    const word = count > 1 ? "articles" : "article";
+    itemCount.textContent = count + " " + word;
+}
+
+clearButton.addEventListener("click", function(){
+    shoppingList.textContent = "";
+    updateCount();
 });
